@@ -37,6 +37,7 @@
 				Data/quest5_part3.txt,
 				Data/quest6_part1.txt,
 				Data/quest6_part2.txt,
+				Data/quest6_part3.txt,
 				Helpers/Coordinate.swift,
 				Helpers/GridMap.swift,
 				Helpers/RelativeDirection.swift,

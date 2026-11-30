@@ -30,28 +30,47 @@ class Quest06: Questable {
         HNYN:BRDS,FLWR,SLTT,YSTS
         """
 
-    static let samplePart3 = ""
+    static let samplePart3 = """
+        MEAL:BRDS,CAKE,DOUG
+        BRDS:DOUG,FLWR
+        CAKE:DOUG,FLWR,NULLv2,NULLv3
+        DOUG:FLWR,YSTS,SLTT,NULLv1
+        FLWR:BRDS,DOUG
+        YSTS:SPCS
+        SOUP:BRDS,CAKE,DOUG,FLWR
+        """
 
     let input: String
     let recipes: [String: [String]]
+    let graph: RecipeGraph
 
     init(input: String) {
         self.input = input
 
-        let regex = /(\w+):(.*)/
+        let tmpGraph = RecipeGraph()
         var tmp: [String: [String]] = [:]
+
+        let regex = /(\w+):(.*)/
         for line in input.split(separator: "\n").map(String.init) {
             guard let match = line.firstMatch(of: regex) else { continue }
-            let ingredient = String(match.1)
-            let parts = String(match.2).split(separator: ",").map(String.init)
-            tmp[ingredient] = parts
+            let recipe = String(match.1)
+            let ingredients = String(match.2).split(separator: ",").map(String.init)
+
+            tmpGraph.insert(recipe: recipe, ingredients: ingredients)
+            tmp[recipe] = ingredients
         }
 
-        self.recipes = tmp
+        self.recipes = tmp // not really needed
+        self.graph = tmpGraph
+    }
+
+    internal func partOne() -> Int {
+        let ingredients = graph.scan(recipe: "NULL")
+        return ingredients.count
     }
 
     // naive solution (without graph)
-    internal func partOne() -> Int {
+    internal func partOneOld() -> Int {
         // start from `NULL` then find all base ingredients used to make it
         var scanned: Set<String> = []
         var toScan: Set<String> = ["NULL"]
@@ -83,11 +102,43 @@ class Quest06: Questable {
     }
 
     internal func partTwo() -> Int {
-        return 0
+        var examined: Set<String> = []
+        var nodesToExamine: Set<String> = ["NULL"]
+
+        while !nodesToExamine.isEmpty {
+            var examineNext: Set<String> = []
+
+            for nodeName in nodesToExamine {
+                examined.insert(nodeName)
+                guard let node = graph.nodes[nodeName] else {
+                    print("Unknown node: \(nodeName)")
+                    continue
+                }
+
+                let parentNodes = node.parents.map({ $0.identifier }).filter({ !examined.contains($0) })
+                examineNext.formUnion(parentNodes)
+            }
+
+            nodesToExamine = examineNext
+        }
+
+        examined.remove("NULL")
+        return examined.count
     }
 
     internal func partThree() -> Int {
-        return 0
+        let nulls = graph.nodes.keys.filter { $0.prefix(4) == "NULL" }
+
+        var doubleNulls: Set<String> = []
+        for node in graph.nodes.keys {
+            guard !nulls.contains(node) else { continue }
+            let nested = Set(graph.scan(recipe: node))
+            if nested.intersection(nulls).count >= 2 {
+                doubleNulls.insert(node)
+            }
+        }
+
+        return doubleNulls.count
     }
 
 
@@ -147,6 +198,32 @@ class Quest06: Questable {
                     nodes[ingredient] = ingNode
                 }
             }
+        }
+
+        /// Scan through the graph and find all discreet components of the recipe
+        func scan(recipe: String) -> [String] {
+            var examined: Set<String> = []
+            var nodesToExamine: Set<String> = [recipe]
+
+            while !nodesToExamine.isEmpty {
+                var examineNext: Set<String> = []
+
+                for nodeName in nodesToExamine {
+                    examined.insert(nodeName)
+                    guard let node = nodes[nodeName] else {
+                        print("Unknown node: \(nodeName)")
+                        continue
+                    }
+
+                    let childrenNames = node.children.map({ $0.identifier }).filter({ !examined.contains($0) })
+                    examineNext.formUnion(childrenNames)
+                }
+
+                nodesToExamine = examineNext
+            }
+
+            examined.remove(recipe) // remove ourself
+            return Array(examined)
         }
     }
 }

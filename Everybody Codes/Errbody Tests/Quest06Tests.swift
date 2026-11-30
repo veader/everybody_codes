@@ -9,23 +9,30 @@ import Testing
 
 struct Quest06Tests {
 
-    @Test func solvePartOneSampleData() async throws {
+    @Test func solvePartOneNaiveSampleData() async throws {
         let quest = Quest06(input: Quest06.samplePart1)
+        let answer = quest.partOneOld()
+        #expect(answer == 7)
+    }
+
+    @Test func solvePartOneSampleData() async throws {
+        let quest = Quest06(input: Quest06.samplePart2)
         let answer = try quest.run(part: 1)
         #expect(answer == 7)
     }
 
-//    @Test func solvePartTwoSampleData() async throws {
-//        let quest = Quest01(input: Quest01.samplePart2)
-//        let answer = try quest.run(part: 2)
-//        #expect(answer == 9)
-//    }
-//
-//    @Test func solvePartThreeSampleData() async throws {
-//        let quest = Quest01(input: Quest01.samplePart3)
-//        let answer = try quest.run(part: 3)
-//        #expect(answer == 61)
-//    }
+
+    @Test func solvePartTwoSampleData() async throws {
+        let quest = Quest06(input: Quest06.samplePart2)
+        let answer = try quest.run(part: 2)
+        #expect(answer == 6)
+    }
+
+    @Test func solvePartThreeSampleData() async throws {
+        let quest = Quest06(input: Quest06.samplePart3)
+        let answer = try quest.run(part: 3)
+        #expect(answer == 3)
+    }
 
 
     // MARK: -
@@ -36,17 +43,17 @@ struct Quest06Tests {
         #expect(answer == 41)
     }
 
-//    @Test func solvePartTwo() async throws {
-//        let data = try #require(String.readText(file: "quest1_part2"))
-//        let quest = Quest01(input: data)
-//        let answer = try quest.run(part: 2)
-//        #expect(answer == 297)
-//    }
-//
-//    @Test func solvePartThree() async throws {
-//        let data = try #require(String.readText(file: "quest1_part3"))
-//        let quest = Quest01(input: data)
-//        let answer = try quest.run(part: 3)
-//        #expect(answer == 637995)
-//    }
+    @Test func solvePartTwo() async throws {
+        let data = try #require(String.readText(file: "quest6_part2"))
+        let quest = Quest06(input: data)
+        let answer = try quest.run(part: 2)
+        #expect(answer == 839)
+    }
+
+    @Test func solvePartThree() async throws {
+        let data = try #require(String.readText(file: "quest6_part3"))
+        let quest = Quest06(input: data)
+        let answer = try quest.run(part: 3)
+        #expect(answer == 1637)
+    }
 }
