@@ -41,14 +41,12 @@ class Quest06: Questable {
         """
 
     let input: String
-    let recipes: [String: [String]]
     let graph: RecipeGraph
 
     init(input: String) {
         self.input = input
 
         let tmpGraph = RecipeGraph()
-        var tmp: [String: [String]] = [:]
 
         let regex = /(\w+):(.*)/
         for line in input.split(separator: "\n").map(String.init) {
@@ -57,48 +55,14 @@ class Quest06: Questable {
             let ingredients = String(match.2).split(separator: ",").map(String.init)
 
             tmpGraph.insert(recipe: recipe, ingredients: ingredients)
-            tmp[recipe] = ingredients
         }
 
-        self.recipes = tmp // not really needed
         self.graph = tmpGraph
     }
 
     internal func partOne() -> Int {
         let ingredients = graph.scan(recipe: "NULL")
         return ingredients.count
-    }
-
-    // naive solution (without graph)
-    internal func partOneOld() -> Int {
-        // start from `NULL` then find all base ingredients used to make it
-        var scanned: Set<String> = []
-        var toScan: Set<String> = ["NULL"]
-
-        while !toScan.isEmpty {
-            var newToScan: Set<String> = []
-
-            for item in toScan {
-                scanned.insert(item)
-                
-                // find ingredients used to make this
-                guard let ingredients = recipes[item] else {
-                    print("BOOM [\(item)]")
-                    continue
-                }
-
-                for ingredient in ingredients {
-                    guard !scanned.contains(ingredient), !toScan.contains(ingredient) else { continue }
-                    newToScan.insert(ingredient)
-                }
-            }
-
-            toScan = newToScan
-        }
-
-        scanned.remove("NULL") // remove our starter
-
-        return scanned.count
     }
 
     internal func partTwo() -> Int {

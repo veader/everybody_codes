@@ -9,12 +9,6 @@ import Testing
 
 struct Quest06Tests {
 
-    @Test func solvePartOneNaiveSampleData() async throws {
-        let quest = Quest06(input: Quest06.samplePart1)
-        let answer = quest.partOneOld()
-        #expect(answer == 7)
-    }
-
     @Test func solvePartOneSampleData() async throws {
         let quest = Quest06(input: Quest06.samplePart2)
         let answer = try quest.run(part: 1)
