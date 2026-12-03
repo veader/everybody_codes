@@ -38,6 +38,9 @@
 				Data/quest6_part1.txt,
 				Data/quest6_part2.txt,
 				Data/quest6_part3.txt,
+				Data/quest7_part1.txt,
+				Data/quest7_part2.txt,
+				Data/quest7_part3.txt,
 				Helpers/Coordinate.swift,
 				Helpers/GridMap.swift,
 				Helpers/RelativeDirection.swift,
@@ -47,6 +50,7 @@
 				Quests/Quest04.swift,
 				Quests/Quest05.swift,
 				Quests/Quest06.swift,
+				Quests/Quest07.swift,
 				Quests/Questable.swift,
 			);
 			target = 760A92E9309F5A850019A6C5 /* Errbody Tests */;

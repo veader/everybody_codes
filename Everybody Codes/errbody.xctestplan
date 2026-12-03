@@ -27,6 +27,13 @@
             "testFunctions" : [
               "solvePartThree()"
             ]
+          },
+          {
+            "name" : "Quest07Tests",
+            "testFunctions" : [
+              "solvePartThree()",
+              "solvePartTwo()"
+            ]
           }
         ]
       },
